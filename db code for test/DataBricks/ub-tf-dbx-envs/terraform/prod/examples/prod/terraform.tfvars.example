@@ -1,0 +1,73 @@
+# Example Terraform variables file for Production environment
+# Copy this file to terraform.tfvars and update with your actual values
+# terraform.tfvars is ignored by git (see .gitignore)
+
+########################################
+# Core
+########################################
+project = "data-platform"
+env     = "prod"
+region  = "us-east-1"
+
+# tags = {
+#   owner       = "<required>"
+#   product     = "<required>"
+#   env         = "<required>"
+#   service     = "<required>"
+#   repo        = "<required>"
+#   created_by  = "<required>"
+#   customer    = "<required>"
+#   region      = "<required>"
+# }
+
+########################################
+# Existing VPC (pre-created)
+########################################
+vpc_id             = "vpc-0123456789abcdef0"
+private_subnet_ids = ["subnet-aaaa", "subnet-bbbb"]
+security_group_ids = ["sg-1111aaaa"]
+
+########################################
+# S3 (created via pre-built module)
+########################################
+root_bucket_name = "my-company-dbx-root-prod"
+logs_bucket_name = "my-company-dbx-logs-prod"
+
+########################################
+# Databricks Account (MWS) provider auth
+########################################
+databricks_account_id = "1234567890123456"
+databricks_username   = "john.doe@example.com"
+databricks_password   = "YOUR_ACCOUNT_PASSWORD_HERE"  # Set via TF_VAR_databricks_password or secure vault
+
+########################################
+# Databricks MWS object IDs (pre-created)
+########################################
+private_access_settings_id = "pas-abc123"
+credentials_id             = "cred-abc123"
+storage_configuration_id   = "sc-abc123"
+network_id                 = "net-abc123"
+
+########################################
+# Unity Catalog
+########################################
+metastore_name      = "ub-prod-metastore"
+metastore_region    = "us-east-1"
+uc_external_bucket  = "my-company-dbx-uc-prod"
+uc_external_prefix  = "ext"
+uc_storage_role_arn = "arn:aws:iam::123456789012:role/dbx-uc-storage"
+
+########################################
+# Cluster
+########################################
+cluster_name  = "ub-shared-prod"
+spark_version = "13.3.x-scala2.12"
+node_type_id  = "i3.xlarge"
+num_workers   = 2
+
+########################################
+# Pass-2 only (leave empty for pass-1)
+########################################
+workspace_url = ""  # Set after pass-1 completion
+workspace_pat = ""  # Set after pass-1 completion (PAT from workspace UI)
+

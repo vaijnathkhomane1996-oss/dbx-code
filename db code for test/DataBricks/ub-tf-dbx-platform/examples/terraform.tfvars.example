@@ -1,0 +1,119 @@
+########################################
+# Identity
+########################################
+
+product_name = "damage-prevention"
+service      = "databricks"
+environment  = "intg"
+region       = "us-east-1"
+
+########################################
+# Databricks host + PAT (for provider in env repo / example)
+########################################
+
+databricks_host  = "https://your-workspace.cloud.databricks.com"
+databricks_token = "<your-dbx-pat>"
+
+########################################
+# Databricks Account / MWS
+########################################
+
+databricks_account_id          = "1234567890123456"   # CHANGE
+mws_credentials_id             = "cred-intg-001"      # CHANGE
+mws_storage_config_id          = "storage-intg-001"   # CHANGE
+mws_network_id                 = "network-intg-001"   # CHANGE
+mws_private_access_settings_id = "pas-intg-001"       # CHANGE
+
+########################################
+# Existing VPC
+########################################
+
+vpc_id = "vpc-0123456789abcdef0"                      # CHANGE
+
+private_subnet_ids = [
+  "subnet-aaa111",                                    # CHANGE
+  "subnet-bbb222",                                    # CHANGE
+]
+
+security_group_ids = [
+  "sg-0123abcd",                                      # CHANGE
+]
+
+########################################
+# Mandatory tags (validated in Repo 1)
+########################################
+
+tags = {
+  owner      = "data-platform-team"
+  env        = "intg"
+  product    = "damage-prevention"
+  service    = "databricks"
+  repo       = "ub-tf-dbx-platform"
+  created_by = "terraform"
+  customer   = "urbint"
+  region     = "us-east-1"
+}
+
+########################################
+# Workspace + UC + Multiple Clusters + Multiple Catalogs
+########################################
+
+workspace = {
+  ######################################
+  # Workspace
+  ######################################
+  workspace_name = "dp-intg-ws"
+  pricing_tier   = "STANDARD"
+
+  ######################################
+  # Unity Catalog metastore
+  ######################################
+  uc_metastore_name   = "dp-intg-metastore"
+  uc_metastore_region = "us-east-1"
+  uc_external_prefix  = "s3://dp-intg-uc/"
+  uc_storage_role_arn = "arn:aws:iam::123456789012:role/uc-role"  # CHANGE
+
+  ######################################
+  # Multiple clusters in this workspace
+  ######################################
+  clusters = {
+    cl1 = {
+      cluster_name  = "dp-intg-cluster-a"
+      spark_version = "13.3.x-scala2.12"
+      node_type_id  = "i3.xlarge"
+      num_workers   = 2
+    }
+
+    cl2 = {
+      cluster_name  = "dp-intg-cluster-b"
+      spark_version = "13.3.x-scala2.12"
+      node_type_id  = "i3.2xlarge"
+      num_workers   = 3
+    }
+
+    cl3 = {
+      cluster_name  = "dp-intg-cluster-c"
+      spark_version = "13.3.x-scala2.12"
+      node_type_id  = "m5.xlarge"
+      num_workers   = 4
+    }
+  }
+
+  ######################################
+  # NEW: Multiple catalogs in this metastore
+  ######################################
+  catalogs = {
+    catalog1 = {
+      name    = "dp_intg_prod"         # USER-PROVIDED NAME
+      comment = "Production data catalog"
+    }
+    catalog2 = {
+      name    = "dp_intg_analytics"    # USER-PROVIDED NAME
+      comment = "Analytics and BI catalog"
+    }
+    catalog3 = {
+      name    = "dp_intg_bronze"       # USER-PROVIDED NAME
+      comment = "Raw landing zone catalog"
+    }
+  }
+}
